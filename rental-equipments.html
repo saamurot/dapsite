@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>DAP</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta content="" name="keywords">
+    <meta content="">
+
+    <link href="img/common/logo.png" rel="icon">
+    <link href="img/apple-touch-icon.png" rel="apple-touch-icon">
+
+    <link href="lib/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+
+    <link href="lib/font-awesome/css/font-awesome.min.css" rel="stylesheet">
+    <!--<link href="lib/animate/animate.min.css" rel="stylesheet">
+    <link href="lib/ionicons/css/ionicons.min.css" rel="stylesheet">
+    <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
+    <link href="lib/lightbox/css/lightbox.min.css" rel="stylesheet">-->
+
+    <link href="css/style.css" rel="stylesheet">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+
+
+    <script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js" defer></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Dancing+Script:wght@400..700&family=Fira+Sans:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Jost:ital,wght@0,100..900;1,100..900&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Nunito:ital,wght@0,200..1000;1,200..1000&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Raleway:ital,wght@0,100..900;1,100..900&family=Roboto:ital,wght@0,100..900;1,100..900&family=Saira:ital,wght@0,100..900;1,100..900&family=Source+Sans+3:ital,wght@0,200..900;1,200..900&family=Style+Script&family=Syne:wght@400..800&family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap"
+          rel="stylesheet">
+
+    <style>
+        .negate {
+            padding-left: 0px;
+            padding-right: 0px;
+        }
+
+        .imgcontainer {
+            position: relative;
+            text-align: center;
+            color: white;
+        }
+
+        .top {
+            position: absolute;
+            top: 15%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .top-left {
+            position: absolute;
+            top: 8px;
+            left: 16px;
+        }
+
+        .top-right {
+            position: absolute;
+            top: 8px;
+            right: 16px;
+        }
+
+        .centered {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .logomenudiv {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            gap: 10rem;
+        }
+
+        .menudiv {
+            padding: 3rem;
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            gap: 3rem;
+        }
+
+        .activemenu {
+            font-size: 16px;
+            font-weight: 700;
+            text-decoration: underline;
+            color: #FE9101;
+            white-space: nowrap;
+        }
+
+        .inactivemenu {
+            font-size: 16px;
+            font-weight: 600;
+            color: white;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        .contactbtn {
+            background: no-repeat;
+            color: white;
+            border: 2px solid #FA6705;
+            white-space: nowrap;
+            padding: 0.375rem 2rem;
+            border-radius: 20px;
+            text-decoration: none;
+        }
+
+        .bg {
+            background-image: url("img/home/bg.png");
+            background-repeat: no-repeat;
+            background-size: auto;
+        }
+
+        .menu {
+            position: absolute;
+            bottom: -20%;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            background-color: #fff;
+            border-radius: 4rem;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            display: flex;
+            justify-content: space-between;
+            padding: 0px !important;
+        }
+
+        .menu-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 10px 15px;
+            text-decoration: none;
+            color: black;
+            border-radius: 4rem;
+            transition: background-color 0.3s;
+            width: 20%;
+        }
+
+            .menu-item a {
+                text-decoration: none;
+                color: black;
+            }
+
+            .menu-item.active,
+            .menu-item:hover {
+                background-color: orange;
+                color: black;
+                text-decoration: none;
+            }
+
+            .menu-item img {
+                margin-bottom: 5px;
+            }
+
+            .menu-item.active .menu-icon {
+                filter: invert(1);
+            }
+
+            .menu-item.active a {
+                color: white; /* Active color */
+                font-weight:500;
+            }
+    </style>
+
+</head>
+
+<body>
+    <main>
+        <div class="container-fluid">
+            <div class="row" style="position:relative;">
+                <div class="col-lg-12 negate">
+                    <div class="imgcontainer">
+                        <img src="img/rental/banner.png" alt="banner.png" loading="lazy" style="width:100%;">
+                        <div class="top logomenudiv">
+                            <img src="img/common/logo.png" alt="logo.png" loading="lazy">
+                            <div class="menudiv">
+                                <a href="index.html" class="inactivemenu">Home</a>
+                                <a href="about-us.html" class="inactivemenu">About Us</a>
+                                <a href="rental-equipments.html" class="activemenu">Rental</a>
+                                <a href="clients.html" class="inactivemenu">Clients</a>
+                                <a href="services.html" class="inactivemenu">Services</a>
+                                <a href="blogs.html" class="inactivemenu">Success Stories</a>
+                                <a href="careers.html" class="inactivemenu">Careers</a>
+                                <a href="contact-us.html" class="contactbtn">Contact Us</a>
+                            </div>
+                        </div>
+                        <div class="centered">
+                            <h1 style="font-size: 60px;">
+                                RENTAL EQUIPMENTS
+                            </h1>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-2"></div>
+                <div class="col-lg-8" style="position: absolute; bottom: -8%; left: 15%;">
+                    <div class="menu">
+                        <div class="menu-item active" data-target="staging">
+                            <img src="img/rental/icon1.png" class="menu-icon" loading="lazy" alt="Staging Icon">
+                            <a href="#staging" class="text-center">Staging</a>
+                        </div>
+
+                        <div class="menu-item" data-target="tent">
+                            <img src="img/rental/icon1.png" class="menu-icon" loading="lazy" alt="Tent Icon">
+                            <a href="#tent" class="text-center">Tent</a>
+                        </div>
+
+                        <div class="menu-item" data-target="lighting">
+                            <img src="img/rental/icon2.png" class="menu-icon" loading="lazy" alt="Lighting Icon">
+                            <a href="#lighting" class="text-center">Lighting</a>
+                        </div>
+
+                        <div class="menu-item" data-target="audio">
+                            <img src="img/rental/icon3.png" class="menu-icon" loading="lazy" alt="Audio Icon">
+                            <a href="#audio" class="text-center">Audio</a>
+                        </div>
+
+                        <div class="menu-item" data-target="audio">
+                            <img src="img/rental/icon4.png" class="menu-icon" loading="lazy" alt="Miscellaneous Icon">
+                            <a href="#miscellaneous" class="text-center">Miscellaneous</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-2"></div>
+
+            </div>
+
+            <div class="row bg">
+                <div class="col-lg-12" id="staging" style="margin-top:8rem;">
+
+                    <h2 style="color: white;text-align: center;">
+                        <span style="color: #FA6004;">Staging</span>
+                    </h2>
+                    <br>
+                    <br>
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div class="row">
+                                <div class="col-lg-6" style="padding:0rem 2rem;">
+                                    <img src="img/rental/stage1.png" style="width: 100%;" alt="stage1.png" loading="lazy">
+                                </div>
+                                <div class="col-lg-6" style="padding:0rem 2rem;">
+                                    <p style="color: white;text-align: justify;">
+                                        We specialize in professional stage rentals that meet the highest standards of
+                                        safety and reliability. Whether you require staging for conferences,
+                                        performances, or large-scale events, our modular platforms can be customized to
+                                        suit your requirements. Our team ensures a professional setup that enhances
+                                        visibility, impact, and audience engagement.
+                                    </p>
+                                </div>
+                            </div>
+                            <br>
+                            <div class="row">
+                                <div class="col-lg-6" style="color: white; padding:0rem 2rem;">
+                                    <label style="color: #FA6004;">Dimensions</label>
+                                    <br>
+                                    <label>
+                                        <img src="img/rental/item.png" style="width: 16px;" alt="item.png" loading="lazy">&nbsp;1010
+                                    </label>
+                                    <br>
+                                    <label>
+                                        <img src="img/rental/item.png" style="width: 16px;" alt="item.png" loading="lazy">&nbsp;650
+                                    </label>
+                                    <br>
+                                    <label>
+                                        <img src="img/rental/item.png" style="width: 16px;" alt="item.png" loading="lazy">&nbsp;550
+                                    </label>
+                                    <br>
+                                    <label>
+                                        <img src="img/rental/item.png" style="width: 16px;" alt="item.png" loading="lazy">&nbsp;400
+                                    </label>
+                                    <br>
+                                    <label>
+                                        <img src="img/rental/item.png" style="width: 16px;" alt="item.png" loading="lazy">&nbsp;10 Box Truss with 6
+                                        pillar each
+                                    </label>
+                                    <br>
+                                    <label>
+                                        <img src="img/rental/item.png" style="width: 16px;" alt="item.png" loading="lazy">&nbsp; 2 Roof Structure
+                                    </label>
+                                </div>
+                                <div class="col-lg-6" style="padding:0rem 1rem;">
+                                    <img src="img/rental/stage2.png" style="width: 100%;" alt="stage2.png" loading="lazy">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <br>
+                    <br>
+                </div>
+                <div class="col-lg-12">
+                    <hr style="height: 4px;background-color: #ffffff;">
+                </div>
+                <div class="col-lg-12" id="tent">
+                    <br>
+                    <br>
+                    <h2 style="color: white;text-align: center;">
+                        <span style="color: #FA6004;">Tent</span>
+                    </h2>
+                    <br>
+                    <br>
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div class="row">
+                                <div class="col-lg-6" style="padding:0rem 1rem;">
+                                    <img src="img/rental/tent1.png" style="width: 100%;" alt="tent1.png" loading="lazy">
+                                </div>
+                                <div class="col-lg-6" style="padding:0rem 1rem;">
+                                    <p style="color: white;text-align: justify;">
+                                        Our tent rental solutions are designed to provide both functionality and
+                                        sophistication for any event. From corporate gatherings and trade shows to
+                                        weddings and private celebrations, we offer a wide selection of durable,
+                                        weather-resistant tents that ensure comfort and style. Each installation is
+                                        managed with precision to deliver a seamless experience for our clients.
+                                    </p>
+                                </div>
+                            </div>
+                            <br>
+                            <div class="row">
+                                <div class="col-lg-6" style="color: white; padding:0rem 2rem;">
+                                    <label style="color: #FA6004;">Dimensions</label>
+                                    <br>
+                                    <label>
+                                        <img src="img/rental/item.png" alt="item.png" loading="lazy" style="width: 16px;">&nbsp;20 / 20
+                                    </label>
+                                    <br>
+                                    <label>
+                                        <img src="img/rental/item.png" alt="item.png" loading="lazy" style="width: 16px;">&nbsp;20 / 30
+                                    </label>
+                                    <br>
+                                    <label>
+                                        <img src="img/rental/item.png" alt="item.png" loading="lazy" style="width: 16px;">&nbsp;60 / 80
+                                    </label>
+                                    <br>
+                                    <label>
+                                        <img src="img/rental/item.png" alt="item.png" loading="lazy" style="width: 16px;">&nbsp;60 / 115
+                                    </label>
+                                    <br>
+                                    <label>
+                                        <img src="img/rental/item.png" alt="item.png" loading="lazy" style="width: 16px;">&nbsp;60 / 177
+                                    </label>
+                                </div>
+                                <div class="col-lg-6" style="padding:0rem 1rem;">
+                                    <img src="img/rental/tent2.png" alt="item.png" loading="lazy" style="width: 100%;">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <br>
+                    <br>
+                </div>
+                <div class="col-lg-12">
+                    <hr style="height: 4px;background-color: #ffffff;">
+                </div>
+                <div class="col-lg-12" id="lighting">
+                    <br>
+                    <br>
+                    <h2 style="color: white;text-align: center;">
+                        <span style="color: #FA6004;">Lighting</span>
+                    </h2>
+                    <br>
+                    <br>
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div class="row">
+                                <div class="col-lg-6" style="padding:0rem 1rem;">
+                                    <img src="img/rental/light1.png" style="width: 100%;" alt="light1.png" loading="lazy">
+                                </div>
+                                <div class="col-lg-6" style="padding:0rem 1rem;">
+                                    <p style="color: white;text-align: justify;">
+                                        Lighting plays a crucial role in creating the right ambiance and focus for an
+                                        event. Our rental solutions include professional-grade lighting systems tailored
+                                        to both indoor and outdoor environments. From corporate functions to
+                                        entertainment events, we provide lighting that enhances visual appeal,
+                                        highlights key elements, and transforms your venue
+                                    </p>
+                                </div>
+                            </div>
+                            <br>
+                            <div class="row">
+                                <div class="col-lg-7" style="color: white;padding:0rem 2rem;">
+                                    <label style="color: #FA6004;">Dimensions</label>
+                                    <br>
+                                    <div class="row">
+                                        <div class="col-lg-6">
+                                            <label>
+                                                <img src="img/rental/item.png" alt="item.png" loading="lazy" style="width: 16px;">&nbsp;Sharpy Plus (3
+                                                in
+                                                1)
+                                            </label>
+                                            <br>
+                                            <label>
+                                                <img src="img/rental/item.png" alt="item.png" loading="lazy" style="width: 16px;">&nbsp;Sharpy
+                                                15r/18r/20r
+                                            </label>
+                                            <br>
+                                            <label>
+                                                <img src="img/rental/item.png" alt="item.png" loading="lazy" style="width: 16px;">&nbsp;LED RGB Par
+                                            </label>
+                                            <br>
+                                            <label>
+                                                <img src="img/rental/item.png" alt="item.png" loading="lazy" style="width: 16px;">&nbsp;LED Warm
+                                            </label>
+                                            <br>
+                                            <label>
+                                                <img src="img/rental/item.png" alt="item.png" loading="lazy" style="width: 16px;">&nbsp;Profile Spot
+                                            </label>
+                                            <br>
+                                            <label>
+                                                <img src="img/rental/item.png" alt="item.png" loading="lazy" style="width: 16px;">&nbsp;Follow Spot
+                                            </label>
+                                            <br>
+                                            <label>
+                                                <img src="img/rental/item.png" alt="item.png" loading="lazy" style="width: 16px;">&nbsp;Cable Mating
+                                            </label>
+                                        </div>
+                                        <div class="col-lg-6">
+                                            <label>
+                                                <img src="img/rental/item.png" alt="item.png" loading="lazy" style="width: 16px;">&nbsp;Blinder 2eye
+                                            </label>
+                                            <br>
+                                            <label>
+                                                <img src="img/rental/item.png" alt="item.png" loading="lazy" style="width: 16px;">&nbsp;Arena
+                                            </label>
+                                            <br>
+                                            <label>
+                                                <img src="img/rental/item.png" alt="item.png" loading="lazy" style="width: 16px;">&nbsp;HZ 1000 Haze
+                                                Machine
+                                            </label>
+                                            <br>
+                                            <label>
+                                                <img src="img/rental/item.png" alt="item.png" loading="lazy" style="width: 16px;">&nbsp;Battens
+                                            </label>
+                                            <br>
+                                            <label>
+                                                <img src="img/rental/item.png" alt="item.png" loading="lazy" style="width: 16px;">&nbsp;Power Motors
+                                            </label>
+                                            <br>
+                                            <label>
+                                                <img src="img/rental/item.png" alt="item.png" loading="lazy" style="width: 16px;">&nbsp;Lazer 40watt
+                                            </label>
+                                            <label>
+                                                <img src="img/rental/item.png" alt="item.png" loading="lazy" style="width: 16px;">&nbsp;Lazer Software
+                                                QM 2000
+                                            </label>
+                                            <br>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-lg-5" style="padding:0rem 1rem;">
+                                    <img src="img/rental/light2.png" alt="light2.png" loading="lazy" style="width: 100%;">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <br>
+                    <br>
+                </div>
+                <div class="col-lg-12">
+                    <hr style="height: 4px;background-color: #ffffff;">
+                </div>
+
+            </div>
+            <div class="row bg">
+                <div class="col-lg-12 " id="audio">
+                    <br>
+                    <br>
+                    <h2 style="color: white;text-align: center;">
+                        <span style="color: #FA6004;">Audio & Visuals</span>
+                    </h2>
+                    <br>
+                    <br>
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div class="row">
+                                <div class="col-lg-6" style="padding:0rem 1rem;">
+                                    <img src="img/rental/audio.png" alt="audio.png" loading="lazy" style="width: 100%;">
+                                </div>
+                                <div class="col-lg-6" style="padding:0rem 1rem;">
+                                    <p style="color: white;text-align: justify;">
+                                        Our audio and visual rental services provide advanced technology solutions to
+                                        ensure flawless communication and presentation. From high-quality sound systems
+                                        to cutting-edge visual displays, we deliver equipment that enhances every event
+                                        experience. Supported by our technical experts, we guarantee smooth operation
+                                        from setup to execution.
+                                    </p>
+                                </div>
+                            </div>
+                            <br>
+                            <div class="row">
+                                <div class="col-lg-4" style="color: white;">
+                                    <label style="color: #FA6004;">Tops</label>
+                                    <br>
+                                    <img src="img/rental/tops.png" alt="tops.png" loading="lazy" style="width: 100%;">
+                                    <br>
+                                    <label class="mt-3">
+                                        <img src="img/rental/item.png" style="width: 16px;" alt="item.png" loading="lazy">&nbsp;RCF HDL 20, 30
+                                    </label>
+                                    <br>
+                                    <label>
+                                        <img src="img/rental/item.png" style="width: 16px;" alt="item.png" loading="lazy">&nbsp;JBL VTX
+                                    </label>
+                                    <br>
+                                    <label>
+                                        <img src="img/rental/item.png" style="width: 16px;" alt="item.png" loading="lazy">&nbsp;Adamson SD10
+                                    </label>
+                                    <br>
+                                    <label>
+                                        <img src="img/rental/item.png" style="width: 16px;" alt="item.png" loading="lazy">&nbsp;Q&C Monitors
+                                    </label>
+                                </div>
+                                <div class="col-lg-4" style="color: white;">
+                                    <label style="color: #FA6004;">AV</label>
+                                    <br>
+                                    <img src="img/rental/av.png" style="width: 100%;" alt="av.png" loading="lazy">
+                                    <br>
+                                    <label class="mt-3">
+                                        <img src="img/rental/item.png" style="width: 16px;" alt="item.png" loading="lazy">&nbsp;LED WALL P3
+                                    </label>
+                                    <br>
+                                    <label>
+                                        <img src="img/rental/item.png" style="width: 16px;" alt="item.png" loading="lazy">&nbsp;LED WALL P2
+                                    </label>
+                                    <br>
+                                    <label>
+                                        <img src="img/rental/item.png" style="width: 16px;" alt="item.png" loading="lazy">&nbsp;4K Processor
+                                    </label>
+                                </div>
+                                <div class="col-lg-4" style="color: white;">
+                                    <label style="color: #FA6004;">MICS</label>
+                                    <br>
+                                    <img src="img/rental/mics.png" style="width: 100%;" alt="mics.png" loading="lazy">
+                                    <br>
+                                    <label class="mt-3">
+                                        <img src="img/rental/item.png" style="width: 16px;" alt="item.png" loading="lazy">&nbsp;Cordless Mics
+                                    </label>
+                                    <br>
+                                    <label>
+                                        <img src="img/rental/item.png" style="width: 16px;" alt="item.png" loading="lazy">&nbsp;Shure and Sennheiser
+                                        only
+                                    </label>
+                                </div>
+                            </div>
+                            <br>
+                            <div class="row">
+                                <div class="col-lg-4" style="color: white;">
+                                    <label style="color: #FA6004;">SUBS</label>
+                                    <br>
+                                    <img src="img/rental/subs.png" style="width: 100%;" alt="subs.png" loading="lazy">
+                                    <br>
+                                    <label class="mt-3">
+                                        <img src="img/rental/item.png" style="width: 16px;" alt="item.png" loading="lazy">&nbsp;RCF 9006
+                                    </label>
+                                    <br>
+                                    <label>
+                                        <img src="img/rental/item.png" style="width: 16px;" alt="item.png" loading="lazy">&nbsp;JBL VTX
+                                    </label>
+                                    <br>
+                                    <label>
+                                        <img src="img/rental/item.png" style="width: 16px;" alt="item.png" loading="lazy">&nbsp;Adamson
+                                    </label>
+                                </div>
+                                <div class="col-lg-4" style="color: white;">
+                                    <label style="color: #FA6004;">CONSOLE</label>
+                                    <br>
+                                    <img src="img/rental/console.png" style="width: 100%;" alt="console.png" loading="lazy">
+                                    <br>
+                                    <label class="mt-3">
+                                        <img src="img/rental/item.png" style="width: 16px;" alt="item.png" loading="lazy">&nbsp;D live Mixer
+                                    </label>
+                                    <br>
+                                    <label>
+                                        <img src="img/rental/item.png" style="width: 16px;" alt="item.png" loading="lazy">&nbsp;Venue SC48 Mixer
+                                    </label>
+                                    <br>
+                                    <label>
+                                        <img src="img/rental/item.png" style="width: 16px;" alt="item.png" loading="lazy">&nbsp;Grand ma Console
+                                    </label>
+                                    <br>
+                                    <label>
+                                        <img src="img/rental/item.png" style="width: 16px;" alt="item.png" loading="lazy">&nbsp;Tiger Touch
+                                    </label>
+                                    <br>
+                                    <label>
+                                        <img src="img/rental/item.png" style="width: 16px;" alt="item.png" loading="lazy">&nbsp;Avoid Venue S6L
+                                    </label>
+                                </div>
+                                <div class="col-lg-4" style="color: white;">
+                                    <label style="color: #FA6004;">DJ CONSOLE</label>
+                                    <br>
+                                    <img src="img/rental/djconsole.png" style="width: 100%;" alt="djconsole.png" loading="lazy">
+                                    <br>
+                                    <label class="mt-3">
+                                        <img src="img/rental/item.png" style="width: 16px;" alt="item.png" loading="lazy">&nbsp;CDJ 3000
+                                    </label>
+                                    <br>
+                                    <label>
+                                        <img src="img/rental/item.png" alt="item.png" loading="lazy" style="width: 16px;">&nbsp;A9 Mixer
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                    <br>
+                    <br>
+                </div>
+                <div class="col-lg-12 " style="background-color: #ffffff2e;">
+                    <br>
+                    <br>
+                    <div style="display: flex;flex-direction: row;color: white;justify-content: space-around;gap: 3rem;">
+                        <div>
+                            <img src="img/common/logo.png" alt="logo" loading="lazy">
+                            <br><br>
+                            <label>
+                                “Unleashing the rhythm of unforgettable moments.<br> DJ Arun Productions – Your
+                                soundtrack<br>
+                                to a perfect event.<br> Let’s create magic together!”
+                            </label>
+                        </div>
+                        <div>
+                            <h5><b>QUICK LINKS</b></h5>
+                            <br>
+                            <label>Home</label>
+                            <br>
+                            <label>About</label>
+                            <br>
+                            <label>Latest Work</label>
+                            <br>
+                            <label>Services</label>
+                            <br>
+                            <label>Contact</label>
+                        </div>
+                        <div>
+                            <h5><b>VISIT US</b></h5>
+                            <br>
+                            <label>Arun-9900281686</label>
+                            <br>
+                            <label>Vidya-9740041686</label>
+                            <br>
+                            <label>contact@teamdap.in</label>
+                        </div>
+                        <div>
+                            <h5><b>JOIN THE CLUB</b></h5>
+                            <br>
+                            <label>
+                                Get updates on special events and <br>receive your first drink on us
+                            </label>
+                        </div>
+                    </div>
+                    <br>
+                    <br>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <a href="#" class="back-to-top"><i class="fa fa-chevron-up"></i></a>
+
+    <!-- Uncomment below i you want to use a preloader -->
+    <!-- <div id="preloader"></div> -->
+    <!-- JavaScript Libraries -->
+    <script src="lib/jquery/jquery.min.js"></script>
+    <script src="lib/jquery/jquery-migrate.min.js"></script>
+    <script src="lib/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <!-- Contact Form JavaScript File -->
+    <script src="contactform/contactform.js"></script>
+
+    <!-- Template Main Javascript File -->
+    <script src="js/main.js"></script>
+
+
+</body>
+
+</html>

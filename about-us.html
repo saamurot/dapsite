@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>DAP</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta content="" name="keywords">
+    <meta content="">
+
+    <link href="img/common/logo.png" rel="icon">
+    <link href="img/apple-touch-icon.png" rel="apple-touch-icon">
+
+    <!-- Font Awesome, Animate, Ionicons, Owl Carousel, Lightbox -->
+    <link href="lib/font-awesome/css/font-awesome.min.css" rel="stylesheet">
+    <!--<link href="lib/animate/animate.min.css" rel="stylesheet">
+    <link href="lib/ionicons/css/ionicons.min.css" rel="stylesheet">
+    <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
+    <link href="lib/lightbox/css/lightbox.min.css" rel="stylesheet">-->
+
+    <link href="css/style.css" rel="stylesheet">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Dancing+Script:wght@400..700&family=Fira+Sans:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Jost:ital,wght@0,100..900;1,100..900&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Nunito:ital,wght@0,200..1000;1,200..1000&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Raleway:ital,wght@0,100..900;1,100..900&family=Roboto:ital,wght@0,100..900;1,100..900&family=Saira:ital,wght@0,100..900;1,100..900&family=Source+Sans+3:ital,wght@0,200..900;1,200..900&family=Style+Script&family=Syne:wght@400..800&family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap"
+          rel="stylesheet">
+
+    <!-- SweetAlert -->
+    <script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js" defer></script>
+
+    <!-- Bootstrap (CDN only) -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- jQuery -->
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+
+
+    <style>
+        .centered, .top {
+            transform: translate(-50%,-50%)
+        }
+
+        .negate {
+            padding-left: 0;
+            padding-right: 0
+        }
+
+        .imgcontainer {
+            position: relative;
+            text-align: center;
+            color: #fff
+        }
+
+        .top {
+            position: absolute;
+            top: 15%;
+            left: 50%
+        }
+
+        .top-left, .top-right {
+            top: 8px;
+            position: absolute
+        }
+
+        .top-left {
+            left: 16px
+        }
+
+        .top-right {
+            right: 16px
+        }
+
+        .centered {
+            position: absolute;
+            top: 50%;
+            left: 50%
+        }
+
+        .logomenudiv {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            gap: 10rem
+        }
+
+        .menudiv {
+            padding: 3rem;
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            gap: 3rem
+        }
+
+        .activemenu {
+            font-size: 16px;
+            font-weight: 700;
+            text-decoration: underline;
+            color: #fe9101;
+            white-space: nowrap;
+        }
+
+        .contactbtn, .inactivemenu {
+            text-decoration: none;
+            color: #fff
+        }
+
+        .inactivemenu {
+            font-size: 16px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .contactbtn {
+            background: no-repeat;
+            border: 2px solid #fa6705;
+            white-space: nowrap;
+            padding: .375rem 2rem;
+            border-radius: 20px
+        }
+
+        .bg {
+            background-image: url("img/home/bg.png");
+            background-repeat: no-repeat;
+            background-size: auto
+        }
+
+        .vismisinner {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 2rem;
+            position: relative;
+            padding: 20px;
+            border-radius: 10px;
+            color: #fff
+        }
+
+            .vismisinner::before {
+                content: "";
+                position: absolute;
+                inset: 0;
+                border-radius: 10px;
+                padding: 2px;
+                background: linear-gradient(227deg,#ff4b2b00,#ff4b2b);
+                -webkit-mask: linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+                -webkit-mask-composite: xor;
+                mask-composite: exclude;
+                pointer-events: none
+            }
+
+        .vismislay {
+            display: flex;
+            flex-direction: row;
+            justify-content: space-around;
+            gap: 5rem
+        }
+    </style>
+
+</head>
+
+<body>
+    <main>
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-lg-12 negate">
+                    <div class="imgcontainer">
+                        <img src="img/about/banner.png" alt="banner.png" style="width:100%;" loading="lazy">
+                        <div class="top logomenudiv">
+                            <img src="img/common/logo.png" alt="logo.png"loading="lazy">
+                            <div class="menudiv">
+                                <a href="index.html" class="inactivemenu" aria-label="Go to Home page">Home</a>
+                                <a href="about-us.html" class="activemenu" aria-label="Learn more About us">About Us</a>
+                                <a href="rental-equipments.html" class="inactivemenu" aria-label="View Rental Equipments">Rental</a>
+                                <a href="clients.html" class="inactivemenu" aria-label="See our Clients">Clients</a>
+                                <a href="services.html" class="inactivemenu" aria-label="Explore our Services">Services</a>
+                                <a href="blogs.html" class="inactivemenu" aria-label="Read our Blogs"> Success Stories</a>
+                                <a href="careers.html" class="inactivemenu" aria-label="Check Career Opportunities">Careers</a>
+                                <a href="contact-us.html" class="contactbtn" aria-label="Contact Us">Contact Us</a>
+                            </div>
+                        </div>
+                        <div class="centered">
+                            <h1 style="font-size: 60px;">
+                                ABOUT US
+                            </h1>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row bg">
+                <div class="col-lg-12">
+                    <div class="row" style="padding: 0px 5rem;">
+                        <div class="col-lg-7"
+                            style="display: flex;align-items: center;background-color: #ffffff26;color: white;font-size: 18px;letter-spacing: 2px;">
+                            <div>
+                                <p>
+                                    Welcome to Team DAP, your one-stop destination for premium event
+                                    equipment rental
+                                    solutions. We specialize in transforming ordinary spaces into extraordinary
+                                    experiences with
+                                    our
+                                    cutting-edge gear and expert support. From trussing, lighting, and. LED walls to
+                                    top-tier
+                                    sound
+                                    systems, we offer everything you need to bring your vision to life. Our extensive
+                                    trussing
+                                    inventoryfeaturing 10*10 roof structures, 400/400, and 650/550 trusses is designed
+                                    to
+                                    support
+                                    events of every scale and style, ensuring safety, stability, and standout
+                                    aesthetics.
+                                </p>
+                                <br>
+                                <p>
+                                    At Team DAP we believe in:
+                                    <br>
+                                    * Precision-Flawless planning and execution.
+                                    <br>
+                                    * Creativity-Innovative designs that captivate.
+                                    <br>
+                                    * Style-Sleek, sophisticated setups that leave a lasting impression.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="col-lg-5">
+                            <img src="img/home/convert.png" style="width: 100%;height: auto;" alt="intro"loading="lazy">
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-12">
+                    <br>
+                    <br>
+                    <h2 style="color: white;text-align: center;">
+                        Meet the <span style="color: #FA6004;">TEAM</span>
+                    </h2>
+                    <br>
+                    <br>
+                    <div style="display: flex;flex-direction: row;justify-content: center;gap: 8rem;">
+                        <div style="text-align: center;">
+                            <img src="img/about/arun.png" alt="arun"loading="lazy">
+                            <br>
+                            <br>
+                            <h3 style="color: #FA6004;">Raju Arun Kumar</h3>
+                            <label style="color: white;">Founder & CEO</label>
+                        </div>
+                        <div style="text-align: center;">
+                            <img src="img/about/vidya.png" alt="vidya"loading="lazy">
+                            <br>
+                            <br>
+                            <h3 style="color: #FA6004;">Vidya Sri B S</h3>
+                            <label style="color: white;">Production Lead &<br> Business Partner</label>
+                        </div>
+                        <div style="text-align: center;">
+                            <img src="img/about/kushi.png" alt="kushi"loading="lazy">
+                            <br>
+                            <br>
+                            <h3 style="color: #FA6004;">Khushi Rohith </h3>
+                            <label style="color: white;">Assistant Manager</label>
+                        </div>
+                    </div>
+                    <br>
+                    <br>
+                </div>
+                <div class="col-lg-12">
+                    <div class="vismislay">
+                        <div class="vismisinner">
+                            <h2 style="color: white;text-align: center;">
+                                Our
+                                <span style="color: #FA6004;"> Vision </span>
+                                </h2>
+                            <p>
+                                Team DAP, we believe in
+                                Precision-Flawless planning and execution.
+                                Creativity-Innovative designs that captivat
+                                Style-Sleek, sophisticated setups that leave a lasting impression.
+                            </p>
+                        </div>
+                        <div class="vismisinner">
+                            <h2 style="color: white;text-align: center;">
+                                Our
+                                <span style="color: #FA6004;"> Mission </span>
+                                </h2>
+                                <p>
+                                    Commitment to Excellence
+                                    Quality Equipment
+                                    Top der equipment for unforgettable events
+                                    Customer Sartsfaction
+                                    Bellivering exceptional event experiences
+                                    Timely Delivery
+                                    Prompt and reliable service you can count on
+                                    Technical Expertise
+                                    Professional setup and expert support
+                                </p>
+                        </div>
+                    </div>
+                    <br>
+                    <br>
+                </div>
+                <div class="col-lg-12" style="background-color: #ffffff2e;">
+                    <br>
+                    <br>
+                    <div
+                        style="display: flex;flex-direction: row;color: white;justify-content: space-around;gap: 3rem;">
+                        <div>
+                            <img src="img/common/logo.png" alt="logo"loading="lazy">
+                            <br><br>
+                                <label>
+                                    “Unleashing the rhythm of unforgettable moments.<br> Team DAP – Your
+                                    soundtrack<br>
+                                    to a perfect event.<br> Let’s create magic together!”
+                                </label>
+                        </div>
+                        <div>
+                            <h5><b>QUICK LINKS</b></h5>
+                            <br>
+                            <label>Home</label>
+                            <br>
+                            <label>About</label>
+                            <br>
+                            <label>Latest Work</label>
+                            <br>
+                            <label>Services</label>
+                            <br>
+                            <label>Contact</label>
+                        </div>
+                        <div>
+                            <h5><b>VISIT US</b></h5>
+                            <br>
+                            <label>Team DAP -9900281686</label>
+                            <br>
+                            <label>Vidya-9740041686</label>
+                            <br>
+                            <label>contact@teamdap.in</label>
+                        </div>
+                        <div>
+                            <h5><b>JOIN THE CLUB</b></h5>
+                            <br>
+                            <label>
+                                Get updates on special events and <br>receive your first drink on us
+                            </label>
+                        </div>
+                    </div>
+                    <br>
+                    <br>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <a href="#" class="back-to-top"><i class="fa fa-chevron-up" ></i></a>
+
+    <!-- Uncomment below i you want to use a preloader -->
+    <!-- <div id="preloader"></div> -->
+    <!-- JavaScript Libraries -->
+    <script src="lib/jquery/jquery.min.js"></script>
+    <script src="lib/jquery/jquery-migrate.min.js"></script>
+    <script src="lib/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <!-- Contact Form JavaScript File -->
+    <script src="contactform/contactform.js"></script>
+
+    <!-- Template Main Javascript File -->
+    <script src="js/main.js"></script>
+
+
+</body>
+
+</html>

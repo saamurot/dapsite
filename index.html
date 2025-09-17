@@ -1,0 +1,562 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>DAP</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta content="" name="keywords">
+    <meta content="">
+
+    <link href="img/common/logo.png" rel="icon">
+    <link href="img/apple-touch-icon.png" rel="apple-touch-icon">
+
+    <!-- Font Awesome, Animate, Ionicons, Owl Carousel, Lightbox -->
+    <link href="lib/font-awesome/css/font-awesome.min.css" rel="stylesheet">
+    <!--<link href="lib/animate/animate.min.css" rel="stylesheet">-->
+    <!--<link href="lib/ionicons/css/ionicons.min.css" rel="stylesheet">
+    <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">-->
+    <!--<link href="lib/lightbox/css/lightbox.min.css" rel="stylesheet">-->
+
+    <link href="css/style.css" rel="stylesheet">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Dancing+Script:wght@400..700&family=Fira+Sans:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Jost:ital,wght@0,100..900;1,100..900&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Nunito:ital,wght@0,200..1000;1,200..1000&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Raleway:ital,wght@0,100..900;1,100..900&family=Roboto:ital,wght@0,100..900;1,100..900&family=Saira:ital,wght@0,100..900;1,100..900&family=Source+Sans+3:ital,wght@0,200..900;1,200..900&family=Style+Script&family=Syne:wght@400..800&family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap"
+          rel="stylesheet">
+
+    <!-- SweetAlert -->
+    <script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js" defer></script>
+
+    <!-- Bootstrap (CDN only) -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- jQuery -->
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+
+    <style>
+        .centered, .top {
+            transform: translate(-50%,-50%)
+        }
+
+        .logomenudiv, .menudiv {
+            display: flex;
+            flex-direction: row
+        }
+
+        .imgcontainer, a {
+            text-align: center
+        }
+
+        .negate {
+            padding-left: 0;
+            padding-right: 0
+        }
+
+        .imgcontainer {
+            position: relative;
+            color: #fff
+        }
+
+        .top {
+            position: absolute;
+            top: 15%;
+            left: 50%
+        }
+
+        .top-left, .top-right {
+            top: 8px;
+            position: absolute
+        }
+
+        .top-left {
+            left: 16px
+        }
+
+        .top-right {
+            right: 16px
+        }
+
+        .centered {
+            position: absolute;
+            top: 50%;
+            left: 50%
+        }
+
+        .logomenudiv {
+            align-items: center;
+            gap: 10rem;
+        }
+
+        .menudiv {
+            padding: 3rem;
+            align-items: center;
+            gap: 3rem
+        }
+
+        .servicinginner, .solutionlay {
+            display: flex;
+            flex-direction: row
+        }
+
+        .activemenu {
+            font-size: 16px;
+            font-weight: 700;
+            text-decoration: underline;
+            color: #fe9101;
+            white-space: nowrap;
+        }
+
+        .inactivemenu {
+            font-size: 16px;
+            font-weight: 600;
+            color: #fff;
+            text-decoration: none;
+            white-space:nowrap;
+           
+        }
+
+        .contactbtn {
+            background: no-repeat;
+            color: #fff;
+            border: 2px solid #fa6705;
+            white-space: nowrap;
+            padding: .375rem 2rem;
+            border-radius: 20px;
+            text-decoration: none
+        }
+
+        .rentbtn {
+            background-color: #f87106;
+            color: #fff;
+            border: none;
+            padding: .5rem 2rem;
+            border-radius: 5px
+        }
+
+        .bg {
+            background-image: url("img/home/bg.png");
+            background-repeat: no-repeat;
+            background-size: auto
+        }
+
+        .solutionlay {
+            align-items: center;
+            justify-content: space-around
+        }
+
+        a {
+            color: #fa6004
+        }
+
+        .servicinginner {
+            align-items: center;
+            gap: 2rem;
+            position: relative;
+            padding: 20px;
+            border-radius: 10px;
+            color: #fff
+        }
+
+        .servieone, .servietwo {
+            flex-direction: row;
+            gap: 7rem;
+            display: flex
+        }
+
+        .servicinginner::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: 10px;
+            padding: 2px;
+            background: linear-gradient(227deg,#ff4b2b00,#ff4b2b);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none
+        }
+
+        .servieone {
+            justify-content: center;
+            margin-left: -50px
+        }
+
+        .servietwo {
+            justify-content: center
+        }
+
+        .testiinner {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            gap: 2rem
+        }
+
+        .marquee {
+            overflow: hidden;
+            white-space: nowrap
+        }
+
+        .marquee-content {
+            display: inline-block;
+            animation: 30s linear infinite marquee
+        }
+
+        @keyframes marquee {
+            0% {
+                transform: translateX(0)
+            }
+
+            100% {
+                transform: translateX(-100%)
+            }
+        }
+
+        .marquee img {
+            display: inline-block;
+            margin-right: 30px
+        }
+
+    </style>
+
+</head>
+
+<body>
+    <main>
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-lg-12 negate">
+                    <div class="imgcontainer">
+                        <img src="img/home/banner.png" alt="banner.png" style="width:100%;" loading="lazy">
+                        <div class="top logomenudiv">
+                            <img src="img/common/logo.png" alt="logo.png" loading="lazy">
+                            <div class="menudiv">
+                                <a href="index.html" class="activemenu" aria-label="Go to Home page">Home</a>
+                                <a href="about-us.html" class="inactivemenu" aria-label="Learn more About us">About Us</a>
+                                <a href="rental-equipments.html" class="inactivemenu" aria-label="View Rental Equipments">Rental</a>
+                                <a href="clients.html" class="inactivemenu" aria-label="See our Clients">Clients</a>
+                                <a href="services.html" class="inactivemenu" aria-label="Explore our Services">Services</a>
+                                <a href="blogs.html" class="inactivemenu" aria-label="Read our Blogs">Success Stories</a>
+                                <a href="careers.html" class="inactivemenu" aria-label="Check Career Opportunities">Careers</a>
+                                <a href="contact-us.html" class="contactbtn" aria-label="Go to Contact Us page">Contact Us</a>
+                            </div>
+                        </div>
+                        <div class="centered">
+                            <h1 style="font-size: 60px;">
+                                <span style="color: #FA6004;">TEAM</span> <span style="color:white;">DAP</span>
+                            </h1>
+                            <label style="font-size: 20px;font-weight: 400;letter-spacing: 1px;">
+                                Gear up your events with rentals that steal the spotlight.
+                                <br>
+
+                            </label>
+                            <br />
+                            <br />
+                            <button class="rentbtn">RENT EQUIPMENT</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            <div class="row bg">
+                <div class="col-lg-12">
+                    <br>
+                    <br>
+                    <h2 style="color: white;text-align: center;">
+                        Event Equipment <span style="color: #FA6004;">
+                            Rental
+                            Solutions
+                        </span>
+                    </h2>
+                    <br>
+                    <br>
+                    <div class="solutionlay">
+                        <div class="card p-3">
+                            <img src="img/home/trussing.png" alt="trussing"loading="lazy">
+                            <br>
+                            <h3 class="text-center">TRUSSING</h3>
+                            <a href="">View more...</a>
+                        </div>
+                        <div class="card p-3">
+                            <img src="img/home/lighting.png" alt="lighting"loading="lazy">
+                            <br>
+                            <h3 class="text-center">LIGHTING</h3>
+                            <a href="">View more...</a>
+                        </div>
+                        <div class="card p-3">
+                            <img src="img/home/led.png" alt="led"loading="lazy">
+                            <br>
+                            <h3 class="text-center">LED SCREEN</h3>
+                            <a href="">View more...</a>
+                        </div>
+                        <div class="card p-3">
+                            <img src="img/home/sounding.png" alt="sounding"loading="lazy">
+                            <br>
+                            <h3 class="text-center">SOUNDS</h3>
+                            <a href="">View more...</a>
+                        </div>
+                    </div>
+                    <br>
+                    <br>
+                </div>
+                <div class="col-lg-12">
+                    <h2 style="color: white;text-align: center;">
+                        <span style="color: #FA6004;">Serving Events</span>
+                        Across India
+                    </h2>
+                    <br>
+                    <br>
+                    <div class="servieone">
+                        <div class="servicinginner">
+                            <img src="img/home/corporate.png" style="width: 200px;" alt="corporate"loading="lazy">
+                            <div>
+                                <h4 style="color: #FA6004;"><b>Corporate Events</b></h4>
+                                <label style="color: white;">
+                                    We bring your vision to life with <br>impactful product launches, <br>conferences,
+                                    and Gala
+                                    nights.
+                                </label>
+                            </div>
+                        </div>
+                        <div class="servicinginner">
+                            <img src="img/home/wedding.png" style="width: 200px;" alt="wedding"loading="lazy">
+                            <div>
+                                <h4 style="color: #FA6004;"><b>Weddings</b></h4>
+                                <label style="color: white;">
+                                    Create unforgettable memories <br>with our stunning wedding<br> celebrations.
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    <br>
+                    <br>
+                    <div class="servietwo">
+                        <div class="servicinginner">
+                            <img src="img/home/corporate.png" style="width: 200px;" alt="corporate"loading="lazy">
+                            <div>
+                                <h4 style="color: #FA6004;"><b>Concerts</b></h4>
+                                <label style="color: white;">
+                                    We deliver electrifying live music<br> performances and<br> festival experiences.
+                                </label>
+                            </div>
+                        </div>
+                        <div class="servicinginner">
+                            <img src="img/home/wedding.png" style="width: 200px;"alt="wedding"loading="lazy">
+                            <div>
+                                <h4 style="color: #FA6004;"><b>Exhibition</b></h4>
+                                <label style="color: white;">
+                                    Engage your audience with<br> dynamic trade shows<br> and industry events.
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    <br>
+                    <br>
+                </div>
+                <div class="col-lg-12"
+                     style="display: flex;flex-direction: row;align-items: center;justify-content: center;">
+                    <div style="border: 2px solid #F87807;display: flex;flex-direction: row;align-items: center;gap: 5rem;padding: 2rem 5rem;">
+                        <img src="img/common/logo.png" alt="common"loading="lazy">
+                        <div style="text-align: center;">
+                            <h4 style="color: white;"><span style="color:#F87807">10+ Years</span> of Excellence</h4>
+                            <br>
+                            <div style="display: flex;flex-direction: row;align-items: center;justify-content: space-between;">
+                                <div>
+                                    <h4 style="color:#F87807"><b>10,000+</b></h4>
+                                    <label style="color: white;">Events Supported</label>
+                                </div>
+                                <div>
+                                    <h4 style="color:#F87807"><b>5000+</b></h4>
+                                    <label style="color: white;">Happy Clients</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-12">
+                    <br>
+                    <br>
+                    <h2 style="color: white;text-align: center;">
+                        Who We <span style="color: #FA6004;">Work</span> With
+                    </h2>
+                    <br>
+                    <br>
+                    <!--<div style="display: flex;flex-direction: row;flex-wrap: wrap;align-items: center;justify-content: center;gap: 1rem;">
+                        <img src="img/clients/1.png">
+                        <img src="img/clients/2.png">
+                        <img src="img/clients/3.png">
+                        <img src="img/clients/4.png">
+                        <img src="img/clients/5.png">
+                        <img src="img/clients/6.png">
+                        <img src="img/clients/7.png">
+                    </div>-->
+
+                    <div class="marquee">
+                        <div class="marquee-content">
+                            <img src="img/clients/1.png" alt="Image 1" height="150"loading="lazy">
+                            <img src="img/clients/2.png" alt="Image 2" height="150"loading="lazy">
+                            <img src="img/clients/3.png" alt="Image 3" height="150"loading="lazy">
+                            <img src="img/clients/4.png" alt="Image 3" height="150"loading="lazy">
+                            <img src="img/clients/6.png" alt="Image 3" height="150"loading="lazy">
+                            <img src="img/clients/7.png" alt="Image 3" height="150"loading="lazy">
+                     </div>
+                     </div>
+
+                                    <br>
+                                    <br>
+                                    <br />
+                                </div>
+                                <div class="col-lg-12">
+                                    <h2 style="color: white;text-align: center;">
+                                        Our <span style="color: #FA6004;">Success</span> Stories
+                                    </h2>
+                                    <br>
+                                    <br>
+                                    <div style="display: flex;flex-direction: row;align-items: center;justify-content: space-around;gap: 5rem;    padding: 0px 3rem;">
+                                        <div style="background-color: #ffffff21;padding: 1%;">
+                                            <div class="testiinner">
+                                                <img src="img/common/avatar.png" style="width: 50px;" alt="avatar"loading="lazy">
+                                                <div>
+                                                    <label style="color: white;"><b>Lorem Ipsum</b></label>
+                                                    <div>
+                                                        <img src="img/common/star.png" alt="star"loading="lazy">
+                                                        <img src="img/common/star.png"alt="star"loading="lazy">
+                                                        <img src="img/common/star.png"alt="star"loading="lazy">
+                                                        <img src="img/common/star.png"alt="star"loading="lazy">
+                                                        <img src="img/common/star.png"alt="star"loading="lazy">
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <label class="mt-3" style="color: white;">
+                                                Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum
+                                                has been the industry's standard dummy text ever since the 1500s, when an unknown
+                                                printer took a galley of type and scrambled it to make a type specimen book. 
+                                            </label>
+                                        </div>
+                                        <div style="background-color: #ffffff21;padding: 1%;">
+                                            <div class="testiinner">
+                                                <img src="img/common/avatar.png" style="width: 50px;" alt="star"loading="lazy">
+                                                <div>
+                                                    <label style="color: white;"><b>Lorem Ipsum</b></label>
+                                                    <div>
+                                                        <img src="img/common/star.png"alt="star"loading="lazy">
+                                                        <img src="img/common/star.png"alt="star"loading="lazy">
+                                                        <img src="img/common/star.png"alt="star"loading="lazy">
+                                                        <img src="img/common/star.png"alt="star"loading="lazy">
+                                                        <img src="img/common/star.png"alt="star"loading="lazy">
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <label class="mt-3" style="color: white;">
+                                                Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum
+                                                has been the industry's standard dummy text ever since the 1500s, when an unknown
+                                                printer took a galley of type and scrambled it to make a type specimen book. 
+                                            </label>
+                                        </div>
+                                        <div style="background-color: #ffffff21;padding: 1%;">
+                                            <div class="testiinner">
+                                                <img src="img/common/avatar.png" style="width: 50px;" alt="avatar"loading="lazy">
+                                                <div>
+                                                    <label style="color: white;"><b>Lorem Ipsum</b></label>
+                                                    <div>
+                                                        <img src="img/common/star.png" alt="star"loading="lazy" />
+                                                        <img src="img/common/star.png"alt="star"loading="lazy">
+                                                        <img src="img/common/star.png"alt="star"loading="lazy">
+                                                        <img src="img/common/star.png" alt="star" loading="lazy" />
+                                                        <img src="img/common/star.png"alt="star"loading="lazy">
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <label class="mt-3" style="color: white;">
+                                                Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum
+                                                has been the industry's standard dummy text ever since the 1500s, when an unknown
+                                                printer took a galley of type and scrambled it to make a type specimen book. 
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <br>
+                                    <br>
+                                </div>
+                                <div class="col-lg-12 negate">
+                                    <div style="display: flex;">
+                                        <div style="width: 60%;background-color: white;display: flex;flex-direction: column;align-items: center;justify-content: center;">
+                                            <h2>Get in Touch with us</h2>
+                                            <br>
+                                            <button class="rentbtn">CONTACT US</button>
+                                        </div>
+                                        <img src="img/rental/stage1.png" style="width: 40%;"alt="getInTouch"loading="lazy">
+                                    </div>
+                                    <br>
+                                    <br>
+                                </div>
+                                <div class="col-lg-12" style="background-color: #ffffff2e;">
+                                    <br>
+                                    <br>
+                                    <div style="display: flex;flex-direction: row;color: white;justify-content: space-around;gap: 3rem;">
+                                        <div>
+                                            <img src="img/common/logo.png" alt="logo"loading="lazy">
+                                            <br><br>
+                                                <label>
+                                                    “Unleashing the rhythm of unforgettable moments.<br> Team DAP – Your
+                                                    soundtrack<br>
+                                                    to a perfect event.<br> Let’s create magic together!”
+                                                </label>
+                                        </div>
+                                        <div>
+                                            <h5><b>QUICK LINKS</b></h5>
+                                            <br>
+                                            <label>Home</label>
+                                            <br>
+                                            <label>About</label>
+                                            <br>
+                                            <label>Latest Work</label>
+                                            <br>
+                                            <label>Services</label>
+                                            <br>
+                                            <label>Contact</label>
+                                        </div>
+                                        <div>
+                                            <h5><b>VISIT US</b></h5>
+                                            <br>
+                                            <label>Team DAP-9900281686</label>
+                                            <br>
+                                            <label>Vidya-9740041686</label>
+                                            <br>
+                                            <label>contact@teamdap.in</label>
+                                        </div>
+                                        <div>
+                                            <h5><b>JOIN THE CLUB</b></h5>
+                                            <br>
+                                            <label>
+                                                Get updates on special events and <br>receive your first drink on us
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <br>
+                                    <br>
+                                </div>
+                            </div>
+        </div>
+    </main>
+
+    <a href="#" class="back-to-top"><i class="fa fa-chevron-up"></i></a>
+
+    <!-- Uncomment below i you want to use a preloader -->
+    <!-- <div id="preloader"></div> -->
+    <!-- JavaScript Libraries -->
+    <script src="lib/jquery/jquery.min.js"></script>
+    <script src="lib/jquery/jquery-migrate.min.js"></script>
+    <script src="lib/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <!-- Contact Form JavaScript File -->
+    <script src="contactform/contactform.js"></script>
+
+    <!-- Template Main Javascript File -->
+    <script src="js/main.js"></script>
+
+
+</body>
+
+</html>
